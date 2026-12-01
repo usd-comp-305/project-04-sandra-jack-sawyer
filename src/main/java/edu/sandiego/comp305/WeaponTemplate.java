@@ -53,6 +53,6 @@ public enum WeaponTemplate implements Lootable {
 
     @Override
     public Weapon createItem() {
-        return null;
+        return new Weapon(this.name, this.damage);
     }
 }
