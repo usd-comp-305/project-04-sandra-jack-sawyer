@@ -10,7 +10,7 @@ public enum ItemRarity {
 
     private final int chance;
 
-    private ItemRarity(int chance) {
+    private ItemRarity(final int chance) {
         this.chance = chance;
     }
 

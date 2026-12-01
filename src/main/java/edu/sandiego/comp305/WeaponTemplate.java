@@ -1,6 +1,6 @@
 package edu.sandiego.comp305;
 
-public enum Weapons {
+public enum WeaponTemplate implements Lootable {
     ORCISH_JAGGED_BLADE("Orcish Jagged Blade", 10, ItemRarity.COMMON),
     SHIRE_HUNTING_BOW("Shire Hunting Bow", 12, ItemRarity.COMMON),
     GONDORIAN_BROADSWORD("Gondorian Broadsword", 15, ItemRarity.COMMON),
@@ -33,7 +33,7 @@ public enum Weapons {
 
     private final ItemRarity rarity;
 
-    private Weapons(final String name, final int damage, final ItemRarity rarity) {
+    private WeaponTemplate(final String name, final int damage, final ItemRarity rarity) {
         this.name = name;
         this.damage = damage;
         this.rarity = rarity;
@@ -49,5 +49,10 @@ public enum Weapons {
 
     public ItemRarity getRarity() {
         return rarity;
+    }
+
+    @Override
+    public Item createItem() {
+        return null;
     }
 }
