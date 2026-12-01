@@ -14,7 +14,7 @@ public enum ArmorTemplate implements Lootable {
     }
 
     @Override
-    public Item createItem() {
+    public Armor createItem() {
         return null;
     }
 }

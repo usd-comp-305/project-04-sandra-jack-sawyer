@@ -14,7 +14,7 @@ public enum ConsumableTemplate implements Lootable {
     }
 
     @Override
-    public Item createItem() {
+    public Consumable createItem() {
         return null;
     }
 }
