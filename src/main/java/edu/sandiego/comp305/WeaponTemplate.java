@@ -39,14 +39,12 @@ public enum WeaponTemplate implements Lootable {
         this.rarity = rarity;
     }
 
+    @Override
     public String getName() {
         return name;
     }
 
-    public int getDamage() {
-        return damage;
-    }
-
+    @Override
     public ItemRarity getRarity() {
         return rarity;
     }
