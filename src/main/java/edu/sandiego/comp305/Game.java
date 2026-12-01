@@ -5,12 +5,6 @@ import java.util.*;
 public final class Game {
     private int progress;
 
-    private Character player;
-
-    private Event setting;
-
-    private List<NPC> team;
-
     private Game() {
     }
 
@@ -29,4 +23,10 @@ public final class Game {
     public final void endGame() {
         return;
     }
+
+    public int getProgress() {
+        return progress;
+    }
+
+
 }
