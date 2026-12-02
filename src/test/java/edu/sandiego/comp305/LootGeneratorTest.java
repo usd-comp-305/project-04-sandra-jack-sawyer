@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
+import java.util.Arrays;
 import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -53,12 +54,35 @@ class LootGeneratorTest {
         assertEquals(expectedConsumable.getUsesRemaining(), actualConsumable.getUsesRemaining());
     }
 
+    @Test
+    void testGenerateDropCreatesCorrectDropWithMultipleLootPools() {
+        // a roll of 400 in the combined loot pool should be Hobbit Padded Jerkin
+        Lootable[] weaponLootPool = WeaponTemplate.values();
+        Lootable[] armorLootPool = ArmorTemplate.values();
+        Lootable[] consumableLootPool = ConsumableTemplate.values();
+        Lootable[] combinedLootPool = createCombinedLootPool(weaponLootPool, armorLootPool, consumableLootPool);
+        when(fakeRandom.nextInt(getTotalChance(combinedLootPool))).thenReturn(400);
+        LootGenerator lootGenerator = new LootGenerator(fakeRandom);
+        Item expectedItem = ArmorTemplate.HOBBIT_PADDED_JERKIN.createItem();
+        Item actualItem = lootGenerator.generateDrop(combinedLootPool);
+
+        assertEquals(expectedItem.getName(), actualItem.getName());
+    }
+
     private int getTotalChance(Lootable[] lootPool) {
         int totalChance = 0;
         for (Lootable template : lootPool) {
             totalChance += template.getRarity().getChance();
         }
         return totalChance;
+    }
+
+    private Lootable[] createCombinedLootPool(Lootable[] l1, Lootable[] l2, Lootable[] l3) {
+        Lootable[] combinedLootPool = new Lootable[l1.length + l2.length + l3.length];
+        System.arraycopy(l1, 0, combinedLootPool, 0, l1.length);
+        System.arraycopy(l2, 0, combinedLootPool, l1.length, l2.length);
+        System.arraycopy(l3, 0, combinedLootPool, l1.length + l2.length, l3.length);
+        return combinedLootPool;
     }
 
 }
