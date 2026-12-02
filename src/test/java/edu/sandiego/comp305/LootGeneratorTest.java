@@ -39,6 +39,20 @@ class LootGeneratorTest {
         assertEquals(expectedArmor.getDefense(), actualArmor.getDefense());
     }
 
+    @Test
+    void testGenerateDropCreatesCorrectConsumable() {
+        // a roll of 50 in the ConsumableTemplate loot pool should be Athelas
+        Lootable[] lootPool = ConsumableTemplate.values();
+        when(fakeRandom.nextInt(getTotalChance(lootPool))).thenReturn(50);
+        LootGenerator lootGenerator = new LootGenerator(fakeRandom);
+        Consumable expectedConsumable = ConsumableTemplate.ATHELAS.createItem();
+        Consumable actualConsumable = (Consumable) lootGenerator.generateDrop(lootPool);
+
+        assertEquals(expectedConsumable.getName(), actualConsumable.getName());
+        assertEquals(expectedConsumable.getHealthRestore(), actualConsumable.getHealthRestore());
+        assertEquals(expectedConsumable.getUsesRemaining(), actualConsumable.getUsesRemaining());
+    }
+
     private int getTotalChance(Lootable[] lootPool) {
         int totalChance = 0;
         for (Lootable template : lootPool) {
