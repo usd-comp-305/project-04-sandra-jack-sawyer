@@ -26,6 +26,19 @@ class LootGeneratorTest {
         assertEquals(expectedWeapon.getDamage(), actualWeapon.getDamage());
     }
 
+    @Test
+    void testGenerateDropCreatesCorrectArmor() {
+        // a roll of 50 in the ArmorTemplate loot pool should be the Orcish Scrap Mail
+        Lootable[] lootPool = ArmorTemplate.values();
+        when(fakeRandom.nextInt(getTotalChance(lootPool))).thenReturn(50);
+        LootGenerator lootGenerator = new LootGenerator(fakeRandom);
+        Armor expectedArmor = ArmorTemplate.ORCISH_SCRAP_MAIL.createItem();
+        Armor actualArmor = (Armor) lootGenerator.generateDrop(lootPool);
+
+        assertEquals(expectedArmor.getName(), actualArmor.getName());
+        assertEquals(expectedArmor.getDefense(), actualArmor.getDefense());
+    }
+
     private int getTotalChance(Lootable[] lootPool) {
         int totalChance = 0;
         for (Lootable template : lootPool) {
