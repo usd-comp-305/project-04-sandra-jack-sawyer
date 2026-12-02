@@ -10,7 +10,4 @@ public class LootGenerator {
         this.rng = rng;
     }
 
-    public static Item generateDrop(final Lootable[] lootPool) {
-        return null;
-    }
 }
