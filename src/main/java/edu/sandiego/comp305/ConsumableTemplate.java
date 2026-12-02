@@ -39,6 +39,6 @@ public enum ConsumableTemplate implements Lootable {
 
     @Override
     public Consumable createItem() {
-        return null;
+        return new Consumable(name, healthRestore, uses);
     }
 }
