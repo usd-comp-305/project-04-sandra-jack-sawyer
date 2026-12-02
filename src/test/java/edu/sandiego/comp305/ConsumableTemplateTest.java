@@ -8,8 +8,8 @@ class ConsumableTemplateTest {
 
     @Test
     void testCreateItemReturnsCorrectItem() {
-        ConsumableTemplate c = ConsumableTemplate.CRAM;
-        Consumable consumable = c.createItem();
+        final ConsumableTemplate c = ConsumableTemplate.CRAM;
+        final Consumable consumable = c.createItem();
         assertEquals("Cram", consumable.getName());
         assertEquals(15, consumable.getHealthRestore());
         assertEquals(2, consumable.getUsesRemaining());

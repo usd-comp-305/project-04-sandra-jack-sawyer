@@ -1,7 +1,9 @@
 package edu.sandiego.comp305;
 
 public interface Lootable {
-    public String getName();
-    public ItemRarity getRarity();
-    public Item createItem();
+    public abstract String getName();
+
+    public abstract ItemRarity getRarity();
+
+    public abstract Item createItem();
 }

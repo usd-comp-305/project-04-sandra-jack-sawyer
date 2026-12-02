@@ -8,8 +8,8 @@ class WeaponTemplateTest {
 
     @Test
     void testCreateItemReturnsCorrectItem() {
-        WeaponTemplate w = WeaponTemplate.ORCISH_JAGGED_BLADE;
-        Weapon weapon = w.createItem();
+        final WeaponTemplate w = WeaponTemplate.ORCISH_JAGGED_BLADE;
+        final Weapon weapon = w.createItem();
         assertEquals("Orcish Jagged Blade", weapon.getName());
         assertEquals(10, weapon.getDamage());
     }

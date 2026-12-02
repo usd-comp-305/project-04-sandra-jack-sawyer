@@ -1,12 +1,12 @@
 package edu.sandiego.comp305;
 
-import java.util.Random;
+import java.util.random.RandomGenerator;
 
 public class LootGenerator {
 
-    Random rng;
+    private final RandomGenerator rng;
 
-    public LootGenerator(Random rng) {
+    public LootGenerator(final RandomGenerator rng) {
         this.rng = rng;
     }
 
