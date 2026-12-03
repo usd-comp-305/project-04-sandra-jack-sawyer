@@ -54,4 +54,24 @@ class CharacterTypeTest {
         assertTrue(CharacterType.TROLL.isEnemyRace());
         assertTrue(CharacterType.NAZGUL.isEnemyRace());
     }
+
+    @Test
+    void eachRaceKeepsItsHealthAndDamage() {
+        assertEquals(33, CharacterType.MAN.getMaxHealth());
+        assertEquals(5, CharacterType.MAN.getBaseDamage());
+        assertEquals(42, CharacterType.ELF.getMaxHealth());
+        assertEquals(4, CharacterType.ELF.getBaseDamage());
+        assertEquals(36, CharacterType.DWARF.getMaxHealth());
+        assertEquals(8, CharacterType.DWARF.getBaseDamage());
+        assertEquals(20, CharacterType.HOBBIT.getMaxHealth());
+        assertEquals(2, CharacterType.HOBBIT.getBaseDamage());
+        assertEquals(15, CharacterType.WIZARD.getMaxHealth());
+        assertEquals(4, CharacterType.WIZARD.getBaseDamage());
+        assertEquals(10, CharacterType.ORC.getMaxHealth());
+        assertEquals(6, CharacterType.ORC.getBaseDamage());
+        assertEquals(50, CharacterType.TROLL.getMaxHealth());
+        assertEquals(16, CharacterType.TROLL.getBaseDamage());
+        assertEquals(60, CharacterType.NAZGUL.getMaxHealth());
+        assertEquals(12, CharacterType.NAZGUL.getBaseDamage());
+    }
 }
