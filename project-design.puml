@@ -44,15 +44,6 @@ class Encounter extends Event{
 }
 
 enum characterType {
-    MAN
-    ELF
-    DWARF
-    HOBBIT
-    WIZARD
-    ORC
-    TROLL
-    DRAGON
-    NAZGUL
 }
 
 class Game {
@@ -90,6 +81,39 @@ class Consumable extends Item {
     isDepleted(): bool
 }
 
+interface Lootable {
+    getName(): str
+    getRarity(): ItemRarity
+    createItem(): Item
+}
+
+enum ItemRarity {
+    chance: int
+}
+
+enum WeaponTemplate {
+    name: str
+    damage: int
+    rarity: ItemRarity
+}
+
+enum ArmorTemplate {
+    name: str
+    defense: int
+    rarity: int
+}
+
+enum ConsumableTemplate {
+    name: str
+    uses: int
+    healthRestore: int
+}
+
+class LootGenerator {
+    rng: Random
+    generateDrop(): Item
+}
+
 class Action {
 
 }
@@ -104,5 +128,18 @@ Character *-- Armor
 Character --> Action
 
 EventFactory --> Event
+
+Lootable --> ItemRarity
+Lootable --> Item
+
+WeaponTemplate ..> Weapon
+ArmorTemplate ..> Armor
+ConsumableTemplate ..> Consumable
+
+LootGenerator ..> Item
+LootGenerator ..> WeaponTemplate
+LootGenerator ..> ArmorTemplate
+LootGenerator ..> ConsumableTemplate
+
 
 @enduml
