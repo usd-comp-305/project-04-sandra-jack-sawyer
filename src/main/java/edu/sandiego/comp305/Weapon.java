@@ -19,7 +19,7 @@ public class Weapon extends Item {
 
     @Override
     public String toString() {
-        return String.format("|%s: weapon - damage: %d - rarity: %s|",
-                getName(), damage, getRarity().toString());
+        return String.format("[%s] %s (Weapon) - Damage: %d",
+                getRarity(), getName(), getDamage());
     }
 }

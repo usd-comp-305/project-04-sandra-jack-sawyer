@@ -35,8 +35,7 @@ public class Consumable extends Item {
 
     @Override
     public String toString() {
-        return String.format("|%s: consumable - health restored: %d" +
-                " - uses remaining: %d - rarity: %s|",
-                getName(), healthRestore, usesRemaining, getRarity().toString());
+        return String.format("[%s] %s (Consumable) - Restores: +%d HP, Uses: %d",
+                getRarity(), getName(), healthRestore, usesRemaining);
     }
 }

@@ -23,7 +23,7 @@ public class Armor extends Item {
 
     @Override
     public String toString() {
-        return String.format("|%s: armor - defense: %d - rarity: %s|",
-                getName(), defense, getRarity().toString());
+        return String.format("[%s] %s (Armor) - Defense: %d",
+                getRarity(), getName(), getDefense());
     }
 }
