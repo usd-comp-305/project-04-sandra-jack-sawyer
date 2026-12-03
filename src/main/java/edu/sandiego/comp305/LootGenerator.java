@@ -1,5 +1,6 @@
 package edu.sandiego.comp305;
 
+import java.util.List;
 import java.util.random.RandomGenerator;
 
 public class LootGenerator {
@@ -10,14 +11,14 @@ public class LootGenerator {
         this.rng = rng;
     }
 
-    public Item generateDrop(final Lootable[] lootPool) {
+    public Item generateDrop(final List<Lootable> lootPool) {
         final int totalChance = getTotalChance(lootPool);
         final int roll = rng.nextInt(totalChance);
         final Lootable template = getCorrespondingTemplate(roll, lootPool);
         return template.createItem();
     }
 
-    private int getTotalChance(final Lootable[] lootPool) {
+    private int getTotalChance(final List<Lootable> lootPool) {
         int totalChance = 0;
         for (Lootable template : lootPool) {
             totalChance += template.getRarity().getChance();
@@ -25,7 +26,7 @@ public class LootGenerator {
         return totalChance;
     }
 
-    private Lootable getCorrespondingTemplate(final int roll, final Lootable[] lootPool) {
+    private Lootable getCorrespondingTemplate(final int roll, final List<Lootable> lootPool) {
         int cumulativeChance = 0;
         for (Lootable template : lootPool) {
             cumulativeChance += template.getRarity().getChance();
@@ -33,6 +34,6 @@ public class LootGenerator {
                 return template;
             }
         }
-        return lootPool[0];
+        return lootPool.getFirst();
     }
 }
