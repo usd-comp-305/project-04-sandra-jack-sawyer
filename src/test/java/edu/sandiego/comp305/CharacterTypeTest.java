@@ -74,4 +74,48 @@ class CharacterTypeTest {
         assertEquals(60, CharacterType.NAZGUL.getMaxHealth());
         assertEquals(12, CharacterType.NAZGUL.getBaseDamage());
     }
+
+    @Test
+    void eachRaceKeepsItsStartingGear() {
+        assertEquals("Sword", CharacterType.MAN.createStartingWeapon().getName());
+        assertEquals(5, CharacterType.MAN.createStartingWeapon().getDamage());
+        assertEquals("Chainmail", CharacterType.MAN.createStartingArmor().getName());
+        assertEquals(2, CharacterType.MAN.createStartingArmor().getDefense());
+        assertEquals("Elven Bow", CharacterType.ELF.createStartingWeapon().getName());
+        assertEquals("Axe", CharacterType.DWARF.createStartingWeapon().getName());
+        assertEquals("Dagger", CharacterType.HOBBIT.createStartingWeapon().getName());
+        assertEquals("Staff", CharacterType.WIZARD.createStartingWeapon().getName());
+        assertEquals("Scimitar", CharacterType.ORC.createStartingWeapon().getName());
+        assertEquals("Club", CharacterType.TROLL.createStartingWeapon().getName());
+        assertEquals("Morgul Blade", CharacterType.NAZGUL.createStartingWeapon().getName());
+        assertEquals("Elven Cloak", CharacterType.ELF.createStartingArmor().getName());
+        assertEquals("Plate", CharacterType.DWARF.createStartingArmor().getName());
+        assertEquals("Mithril Shirt", CharacterType.HOBBIT.createStartingArmor().getName());
+        assertEquals("Robes", CharacterType.WIZARD.createStartingArmor().getName());
+        assertEquals("Hide", CharacterType.ORC.createStartingArmor().getName());
+        assertEquals("Thick Hide", CharacterType.TROLL.createStartingArmor().getName());
+        assertEquals("Black Cloak", CharacterType.NAZGUL.createStartingArmor().getName());
+    }
+
+    @Test
+    void createPlayableUsesRaceStatsAndGear() {
+        final PlayableCharacter aragorn = CharacterType.MAN.createPlayable("Aragorn");
+        assertEquals("Aragorn", aragorn.getName());
+        assertEquals(33, aragorn.getHealth());
+        assertEquals(33, aragorn.getMaxHealth());
+        assertEquals(5, aragorn.getBaseDamage());
+        assertEquals("Sword", aragorn.getEquippedWeapon().getName());
+        assertEquals("Chainmail", aragorn.getEquippedArmor().getName());
+    }
+
+    @Test
+    void createNpcUsesAllegianceFromRace() {
+        final NPC legolas = CharacterType.ELF.createNpc("Legolas");
+        assertEquals(NPC.Allegiance.ALLY, legolas.getAllegiance());
+        assertEquals(42, legolas.getMaxHealth());
+        assertEquals("Elven Bow", legolas.getEquippedWeapon().getName());
+        final NPC gorbag = CharacterType.ORC.createNpc("Gorbag");
+        assertEquals(NPC.Allegiance.ENEMY, gorbag.getAllegiance());
+        assertEquals("Scimitar", gorbag.getEquippedWeapon().getName());
+    }
 }
