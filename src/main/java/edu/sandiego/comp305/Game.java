@@ -4,24 +4,26 @@ import java.util.*;
 
 public final class Game {
     private int progress;
+    private PlayableCharacter player;
+    private
 
-    private Game() {
+    private Game(PlayableCharacter player) {
+        this.player = player;
     }
 
     public static void main(final String[] args) {
         return;
     }
 
-    public final Character selectCharacter(final Character character) {
-        player = character;
+    public final Character selectCharacter(final PlayableCharacter character) {
+        PlayableCharacter player = character;
         return player;
     }
 
     public final void startGame() {
         progress = 0;
+        player = null;
 
-        //WIP: need to fix this
-        player = this.selectCharacter(this.player);
     }
 
     private final void reasonForGameEnd() {

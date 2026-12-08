@@ -8,5 +8,11 @@ package edu.sandiego.comp305;
 //
 //import java.util.Random;
 
+import org.junit.jupiter.api.Test;
+
 public class GameTest {
+    @Test
+    public void gameStartsCorrectly() {
+
+    }
 }
