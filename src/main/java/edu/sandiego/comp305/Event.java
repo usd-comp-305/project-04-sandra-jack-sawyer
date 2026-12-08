@@ -15,4 +15,8 @@ public abstract class Event {
         return;
     }
 
+    public final String setSetting()
+        {
+        return "";
+        }
 }
