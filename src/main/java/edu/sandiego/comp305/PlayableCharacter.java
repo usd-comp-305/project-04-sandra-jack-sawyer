@@ -1,11 +1,11 @@
 package edu.sandiego.comp305;
 
-import java.util.List;
+import java.util.ArrayList;
 
 public class PlayableCharacter extends Character {
-    private List<Item> inventory;
+    private ArrayList<Item> inventory = new ArrayList<>();
 
-    private List<NPC> companions;
+    private ArrayList<NPC> companions = new ArrayList<>();
 
     public PlayableCharacter(final String name, final int maxHealth, final int baseDamage,
                              final Weapon defaultWeapon, final Armor defaultArmor) {
@@ -13,6 +13,10 @@ public class PlayableCharacter extends Character {
     }
 
     public void addItem(final Item item) {
+
+    }
+
+    public void removeItem(final Item item) {
 
     }
 
@@ -25,7 +29,23 @@ public class PlayableCharacter extends Character {
     }
 
     public void addCompanion(final NPC ally) {
+        companions.add(ally);
+    }
 
+    public void addToInventory(final Item item) {
+        inventory.add(item);
+    }
+
+    public void removeFromInventory(final Item item) {
+        inventory.remove(item);
+    }
+
+    public ArrayList<NPC> getCompanions() {
+        return new ArrayList<NPC>(companions);
+    }
+
+    public ArrayList<Item> getInventory() {
+        return new ArrayList<>(inventory);
     }
 
     @Override

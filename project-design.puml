@@ -29,14 +29,6 @@ abstract class EventFactory {
     createEvent(): Event
 }
 
-class BattleFactory extends EventFactory {
-
-}
-
-class EncounterFactory extends EventFactory {
-
-}
-
 abstract class Event {
     eventName: str
 }
@@ -52,15 +44,6 @@ class Encounter extends Event{
 }
 
 enum characterType {
-    MAN
-    ELF
-    DWARF
-    HOBBIT
-    WIZARD
-    ORC
-    TROLL
-    DRAGON
-    NAZGUL
 }
 
 class Game {
@@ -75,17 +58,60 @@ class Game {
     selectCharacter(): Character
 }
 
-class Item {
+abstract class Item {
+    name: str
 
+    abstract use(): void
 }
 
 class Weapon extends Item {
     damage: int
-    attackSpeed: int
 }
 
 class Armor extends Item {
     defense: int
+
+    calculateDamage(): int
+}
+
+class Consumable extends Item {
+    healthRestore: int
+    usesRemaining: int
+
+    isDepleted(): bool
+}
+
+interface Lootable {
+    getName(): str
+    getRarity(): ItemRarity
+    createItem(): Item
+}
+
+enum ItemRarity {
+    chance: int
+}
+
+enum WeaponTemplate {
+    name: str
+    damage: int
+    rarity: ItemRarity
+}
+
+enum ArmorTemplate {
+    name: str
+    defense: int
+    rarity: int
+}
+
+enum ConsumableTemplate {
+    name: str
+    uses: int
+    healthRestore: int
+}
+
+class LootGenerator {
+    rng: Random
+    generateDrop(): Item
 }
 
 class Action {
@@ -101,7 +127,19 @@ Character *-- Weapon
 Character *-- Armor
 Character --> Action
 
-BattleFactory --> Battle
-EncounterFactory --> Encounter
+EventFactory --> Event
+
+Lootable --> ItemRarity
+Lootable --> Item
+
+WeaponTemplate ..> Weapon
+ArmorTemplate ..> Armor
+ConsumableTemplate ..> Consumable
+
+LootGenerator ..> Item
+LootGenerator ..> WeaponTemplate
+LootGenerator ..> ArmorTemplate
+LootGenerator ..> ConsumableTemplate
+
 
 @enduml
