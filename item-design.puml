@@ -1,0 +1,28 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class LootGenerator {
+    generateDrop(): Item
+}
+
+interface Lootable {
+
+}
+
+enum ItemTemplates implements Lootable {
+    createItem(): Item
+}
+
+abstract class Items {
+
+}
+
+class ConcreteItems extends Items {
+
+}
+
+LootGenerator ..> Items
+
+ItemTemplates ..> ConcreteItems
+
+@enduml
