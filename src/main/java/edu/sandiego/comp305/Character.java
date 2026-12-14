@@ -26,7 +26,7 @@ public abstract class Character {
     public abstract String getAction();
 
     public boolean isAlive() {
-        return false;
+        return health > 0;
     }
 
     public void modifyHealth(final int changeInHealth) {
@@ -34,7 +34,16 @@ public abstract class Character {
     }
 
     public void takeDamage(final int rawDamage) {
-
+        final int damageTaken;
+        if (equippedArmor == null) {
+            damageTaken = rawDamage;
+        } else {
+            damageTaken = equippedArmor.calculateDamage(rawDamage);
+        }
+        health -= damageTaken;
+        if (health < 0) {
+            health = 0;
+        }
     }
 
     public String getName() {
