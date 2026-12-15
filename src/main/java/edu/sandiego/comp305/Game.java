@@ -1,7 +1,6 @@
 package edu.sandiego.comp305;
 
 import java.io.PrintStream;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
@@ -13,7 +12,6 @@ public final class Game {
     private final List<CharacterType> characterOptions;
     private int progress;
     private PlayableCharacter player;
-    private final List<NPC> fellowship;
     private Setting setting;
 
     public Game() {
@@ -26,7 +24,6 @@ public final class Game {
         progress = 0;
         player = null;
         setting = Setting.RIVENDELL;
-        fellowship = new ArrayList<>();
 
         characterOptions = Arrays.asList(CharacterType.MAN, CharacterType.ELF,
                 CharacterType.DWARF, CharacterType.HOBBIT, CharacterType.WIZARD);
@@ -34,26 +31,12 @@ public final class Game {
 
     private final EventManager eventManager = new EventManager();
 
-
     public static void main(final String[] args) {
         new Game().startGame();
     }
 
-    public Character selectCharacter(final PlayableCharacter character) {
-        if (character == null) {
-            throw new IllegalArgumentException("A player character is required.");
-        }
-        player = character;
-        return player;
-    }
-
-    public List<NPC> getFellowship() {
-        return new ArrayList<>(fellowship);
-    }
-
     public void startGame() {
         progress = 0;
-        fellowship.clear();
         output.println("THE SHADOW OF THE ONE RING");
         output.println("A journey of courage, choices, and unlikely friends begins.");
         createPlayer();
@@ -124,7 +107,7 @@ public final class Game {
                 output.println("Gimli holds the passage while you escape.");
             }
         } else if (choice == 2) {
-            if (chapter == 0 && fellowship.size() < 3) {
+            if (chapter == 0 && player.getCompanions().size() < 3) {
                 addCompanion(CharacterType.HOBBIT, "Samwise");
                 output.println("Samwise joins you and shares provisions. You recover 5 health.");
                 restoreHealth(5);
@@ -138,8 +121,6 @@ public final class Game {
         if (player.getHealth() <= 0) {
             return false;
         }
-        progress = chapter + 1;
-
         generateEvent();
 
         if (player.getHealth() <= 0) {
@@ -152,12 +133,13 @@ public final class Game {
     }
 
     private void addCompanion(final CharacterType type, final String name) {
-        for (NPC companion : fellowship) {
+        for (NPC companion : player.getCompanions()) {
             if (companion.getName().equals(name)) {
                 return;
             }
         }
-        fellowship.add(type.createNpc(name));
+
+        player.addCompanion(type.createNpc(name));
     }
 
     private void generateEvent() {
@@ -168,7 +150,7 @@ public final class Game {
         output.println("\n" + event.getName());
         output.println(event.getDescription());
 
-        event.execute(player);
+        event.execute(player, scanner, output);
     }
 
     private int askForChoice(final String prompt, final int minimum, final int maximum) {
@@ -198,7 +180,7 @@ public final class Game {
 
     private void showStatus() {
         output.println("Health: " + player.getHealth() + "/" + player.getMaxHealth()
-                + " | Fellowship: " + fellowship.size() + " | Progress: " + progress
+                + " | Fellowship: " + player.getCompanions().size() + " | Progress: " + progress
                 + "/" + finalChapter);
     }
 
@@ -218,16 +200,8 @@ public final class Game {
     public void endGame() {
         progress = 0;
         player = null;
-        fellowship.clear();
         setSetting(Setting.RIVENDELL);
         output.println("GAME OVER");
     }
-
-    public int getProgress() {
-        return progress;
-    }
-
-    public Setting getSetting() {
-        return setting;
-    }
 }
+
