@@ -1,22 +1,21 @@
 package edu.sandiego.comp305;
 
 public abstract class Event {
-    private final EventType eventName;
+    private final String name;
+    private final String description;
 
-    public Event(final EventType eventName) {
-        this.eventName = eventName;
+    public Event(final String name, final String description) {
+        this.name = name;
+        this.description = description;
     }
 
-    public final EventType getEventName() {
-        return eventName;
+    public final String getName() {
+        return name;
     }
 
-    public final void runEvent() {
-        return;
+    public final String getDescription() {
+        return description;
     }
 
-    public final String setSetting()
-        {
-        return "";
-        }
+    public abstract void execute();
 }

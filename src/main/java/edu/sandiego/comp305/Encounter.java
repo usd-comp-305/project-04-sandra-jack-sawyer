@@ -1,9 +1,13 @@
 package edu.sandiego.comp305;
 
-public class Encounter extends Event {
-    private final EventType encounter = EventType.ENCOUNTER;
-
-    public Encounter(final EventType eventName, final Character player) {
-        super(eventName);
+public final class Encounter extends Event {
+    public Encounter() {
+        super("Encounter", "You encountered someone! Are they a friend or foe?");
     }
+
+    @Override
+    public void execute() {
+        // Handle story encounter
+    }
+
 }
