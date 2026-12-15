@@ -1,5 +1,7 @@
 package edu.sandiego.comp305;
 
+// Sandra: implement Armor (defense) per project-design.puml.
+
 public class Armor extends Item {
     private final int defense;
 
@@ -13,7 +15,11 @@ public class Armor extends Item {
     }
 
     public int calculateDamage(final int rawDamage) {
-        return 0;
+        final int reducedDamage = rawDamage - defense;
+        if (reducedDamage < 0) {
+            return 0;
+        }
+        return reducedDamage;
     }
 
     @Override

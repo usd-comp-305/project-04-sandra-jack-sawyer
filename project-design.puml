@@ -44,6 +44,14 @@ class Encounter extends Event{
 }
 
 enum characterType {
+    MAN
+    ELF
+    DWARF
+    HOBBIT
+    WIZARD
+    ORC
+    TROLL
+    NAZGUL
 }
 
 class Game {

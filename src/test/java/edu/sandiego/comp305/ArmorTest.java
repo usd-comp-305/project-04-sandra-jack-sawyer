@@ -21,4 +21,14 @@ class ArmorTest {
         armor.use(character);
         assertSame(armor, character.getEquippedArmor());
     }
+
+    @Test
+    void calculateDamageSubtractsDefense() {
+        assertEquals(5, armor.calculateDamage(15));
+    }
+
+    @Test
+    void calculateDamageDoesNotGoBelowZero() {
+        assertEquals(0, armor.calculateDamage(3));
+    }
 }

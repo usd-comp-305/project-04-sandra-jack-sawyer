@@ -13,19 +13,24 @@ public class PlayableCharacter extends Character {
     }
 
     public void addItem(final Item item) {
-
+        addToInventory(item);
     }
 
     public void removeItem(final Item item) {
-
+        removeFromInventory(item);
     }
 
     public boolean hasItem(final String itemName) {
+        for (final Item item : inventory) {
+            if (item.getName().equals(itemName)) {
+                return true;
+            }
+        }
         return false;
     }
 
     public void useItem(final int index) {
-
+        inventory.get(index).use(this);
     }
 
     public void addCompanion(final NPC ally) {
@@ -50,6 +55,6 @@ public class PlayableCharacter extends Character {
 
     @Override
     public String getAction() {
-        return "";
+        return "Attack";
     }
 }
