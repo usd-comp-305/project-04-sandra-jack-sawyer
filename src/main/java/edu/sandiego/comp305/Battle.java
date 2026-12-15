@@ -30,14 +30,14 @@ public final class Battle extends Event {
     public static String hostSummary(final int chapter) {
         if (chapter == 0) {
             return "The Fellowship of nine is alone in the Old Forest. "
-                    + "A Nazgûl bars the path.";
+                    + "A Nazgul bars the path.";
         }
         if (chapter == 1) {
             return "Nine of the Company stand in Moria against a cave-troll and orcs. "
                     + "Hundreds more wait in the dark, about twenty orcs for each companion.";
         }
         if (chapter == 2) {
-            return "Éomer's éored of one hundred and twenty riders scouts the plains. "
+            return "Emer's eored of one hundred and twenty riders scouts the plains. "
                     + "Six ride with the Fellowship against eight warg-riders.";
         }
         return "Seven thousand of the West face a Mordor host more than ten times their number. "
@@ -48,7 +48,7 @@ public final class Battle extends Event {
         final List<NPC> reinforcements = new ArrayList<>();
         final List<NPC> foes = new ArrayList<>();
         if (chapter == 0) {
-            addFoes(foes, CharacterType.NAZGUL, "Nazgûl", 1, 0);
+            addFoes(foes, CharacterType.NAZGUL, "Nazgul", 1, 0);
         } else if (chapter == 1) {
             addFoes(foes, CharacterType.ORC, "Moria orc", 8, 0);
             foes.add(foe(CharacterType.TROLL, "Cave-troll", true));
