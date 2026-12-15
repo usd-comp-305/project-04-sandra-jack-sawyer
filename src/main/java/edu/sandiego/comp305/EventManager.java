@@ -4,11 +4,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+import java.util.random.RandomGenerator;
 
 public final class EventManager {
     private final List<EventFactory> factories;
 
-    private final Random random;
+    private final RandomGenerator random;
 
     public EventManager() {
         this(Arrays.asList(
@@ -21,7 +22,7 @@ public final class EventManager {
         ), new Random());
     }
 
-    public EventManager(final List<EventFactory> eventFactories, final Random source) {
+    public EventManager(final List<EventFactory> eventFactories, final RandomGenerator source) {
         factories = new ArrayList<>(eventFactories);
         random = source;
     }

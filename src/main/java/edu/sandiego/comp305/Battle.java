@@ -1,5 +1,7 @@
 package edu.sandiego.comp305;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +16,9 @@ public final class Battle extends Event {
 
     private final List<NPC> enemies;
 
+    @SuppressFBWarnings(
+            value = "EI_EXPOSE_REP2",
+            justification = "The battle intentionally updates and tests the supplied foe.")
     public Battle(final NPC foe) {
         this("A battle has started! Your alliance has been challenged by a foe!",
                 List.of(), List.of(), List.of(foe));

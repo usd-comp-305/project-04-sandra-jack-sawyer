@@ -1,5 +1,7 @@
 package edu.sandiego.comp305;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -34,6 +36,9 @@ public final class Game {
         this(input, gameOutput, new EventManager());
     }
 
+    @SuppressFBWarnings(
+            value = "EI_EXPOSE_REP2",
+            justification = "Scanner, output, and event manager are injected runtime dependencies.")
     public Game(final Scanner input, final PrintStream gameOutput, final EventManager manager) {
         scanner = input;
         output = gameOutput;
@@ -52,6 +57,9 @@ public final class Game {
         new Game().startGame();
     }
 
+    @SuppressFBWarnings(
+            value = "EI_EXPOSE_REP2",
+            justification = "The game intentionally retains the supplied mutable player.")
     public Character selectCharacter(final PlayableCharacter character) {
         if (character == null) {
             throw new IllegalArgumentException("A player character is required.");
