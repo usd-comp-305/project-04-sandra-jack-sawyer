@@ -7,7 +7,7 @@ public class NPC extends Character {
         ENEMY,
         NEUTRAL
     }
-
+          
     private final Allegiance allegiance;
 
     private final Item lootDrop;
@@ -25,15 +25,18 @@ public class NPC extends Character {
     }
 
     public boolean isHostile() {
-        return false;
+        return allegiance == Allegiance.ENEMY;
     }
 
     public Item dropLoot() {
-        return null;
+        return lootDrop;
     }
 
     @Override
     public String getAction() {
-        return "";
+        if (isHostile()) {
+            return "Attack";
+        }
+        return "Wait";
     }
 }

@@ -13,11 +13,15 @@ public class Armor extends Item {
     }
 
     public int calculateDamage(final int rawDamage) {
-        return 0;
+        final int reducedDamage = rawDamage - defense;
+        if (reducedDamage < 0) {
+            return 0;
+        }
+        return reducedDamage;
     }
 
     @Override
-    public void use(final Character character) {
-
+    public void use(final PlayableCharacter character) {
+        character.setEquippedArmor(this);
     }
 }

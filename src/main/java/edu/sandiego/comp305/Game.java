@@ -1,32 +1,207 @@
 package edu.sandiego.comp305;
 
-import java.util.*;
+import java.io.PrintStream;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Scanner;
 
 public final class Game {
+    private static final int finalChapter = 4;
+    private final Scanner scanner;
+    private final PrintStream output;
+    private final List<CharacterType> characterOptions;
     private int progress;
+    private PlayableCharacter player;
+    private Setting setting;
 
-    private Character player;
-
-    private Event setting;
-
-    private List<NPC> team;
-
-    private Game() {
+    public Game() {
+        this(new Scanner(System.in), System.out);
     }
+
+    public Game(final Scanner input, final PrintStream gameOutput) {
+        scanner = input;
+        output = gameOutput;
+        progress = 0;
+        player = null;
+        setting = Setting.RIVENDELL;
+
+        characterOptions = Arrays.asList(CharacterType.MAN, CharacterType.ELF,
+                CharacterType.DWARF, CharacterType.HOBBIT, CharacterType.WIZARD);
+    }
+
+    private final EventManager eventManager = new EventManager();
 
     public static void main(final String[] args) {
-        return;
+        new Game().startGame();
     }
 
-    public final Character selectCharacter(final Character character) {
-        return character;
+    public void startGame() {
+        progress = 0;
+        output.println("THE SHADOW OF THE ONE RING");
+        output.println("A journey of courage, choices, and unlikely friends begins.");
+        createPlayer();
+        if (player == null) {
+            return;
+        }
+        output.println("\nWelcome, " + player.getName() + ". Your quest begins in Rivendell.");
+        addCompanion(CharacterType.ELF, "Legolas");
+        addCompanion(CharacterType.DWARF, "Gimli");
+        showStatus();
+        travelChapters();
     }
 
-    public final void startGame() {
-        return;
+    private void createPlayer() {
+        output.println("\nChoose your hero:");
+        for (int index = 0; index < characterOptions.size(); index++) {
+            CharacterType type = characterOptions.get(index);
+            output.println((index + 1) + ". " + type + " (" + type.getMaxHealth()
+                    + " health, " + type.getBaseDamage() + " base damage)");
+        }
+        int choice = askForChoice("Enter a number: ", 1, characterOptions.size());
+        output.print("What is your hero's name? ");
+        String name = readName();
+        player = characterOptions.get(choice - 1).createPlayable(name);
     }
 
-    public final void endGame() {
-        return;
+    private String readName() {
+        while (scanner.hasNextLine()) {
+            String name = scanner.nextLine().trim();
+            if (!name.isEmpty()) {
+                return name;
+            }
+            output.print("Please enter a name: ");
+        }
+        return "Traveler";
+    }
+
+    private void travelChapters() {
+        Setting[] settings = Setting.values();
+        for (int index = 0; index < settings.length && player.getHealth() > 0; index++) {
+            progress = index;
+            output.println("\nChapter " + (index + 1) + ": " + settings[index]);
+            if (!playChapter(index)) {
+                break;
+            }
+            showStatus();
+        }
+        if (player.getHealth() > 0 && progress == finalChapter) {
+            output.println("\nAgainst impossible odds, you destroy the Ring and end the Shadow.");
+            output.println("Your name will be remembered across Middle-earth. You win!");
+        } else {
+            output.println("\nYour journey ends before the quest is complete.");
+            reasonForGameEnd();
+        }
+        endGame();
+    }
+
+    private boolean playChapter(final int chapter) {
+        output.println("1. Take the dangerous direct path");
+        output.println("2. Search for help and a safer route");
+        output.println("3. Rest and gather your strength");
+        int choice = askForChoice("What do you do? ", 1, 3);
+        if (choice == 1) {
+            int damage = Math.max(2, 8 - player.getEquippedArmor().getDefense());
+            player.modifyHealth(-damage);
+            output.println("An enemy ambush costs you " + damage + " health.");
+            if (chapter == 1) {
+                output.println("Gimli holds the passage while you escape.");
+            }
+        } else if (choice == 2) {
+            if (chapter == 0 && player.getCompanions().size() < 3) {
+                addCompanion(CharacterType.HOBBIT, "Samwise");
+                output.println("Samwise joins you and shares provisions. You recover 5 health.");
+                restoreHealth(5);
+            } else {
+                output.println("Your fellowship finds a safe trail and avoids danger.");
+            }
+        } else {
+            restoreHealth(6);
+            output.println("You rest and recover 6 health.");
+        }
+        if (player.getHealth() <= 0) {
+            return false;
+        }
+        generateEvent();
+
+        if (player.getHealth() <= 0) {
+            return false;
+        }
+
+        progress = chapter + 1;
+
+        return true;
+    }
+
+    private void addCompanion(final CharacterType type, final String name) {
+        for (NPC companion : player.getCompanions()) {
+            if (companion.getName().equals(name)) {
+                return;
+            }
+        }
+
+        player.addCompanion(type.createNpc(name));
+    }
+
+    private void generateEvent() {
+        EventFactory factory = eventManager.getRandomFactory();
+
+        Event event = factory.generateEvent();
+
+        output.println("\n" + event.getName());
+        output.println(event.getDescription());
+
+        event.execute(player, scanner, output);
+    }
+
+    private int askForChoice(final String prompt, final int minimum, final int maximum) {
+        while (true) {
+            output.print(prompt);
+            if (!scanner.hasNextLine()) {
+                return minimum;
+            }
+            String answer = scanner.nextLine().trim();
+            try {
+                int choice = Integer.parseInt(answer);
+                if (choice >= minimum && choice <= maximum) {
+                    return choice;
+                }
+            } catch (NumberFormatException exception) {
+                output.println("Please enter a number from " + minimum + " to " + maximum + ".");
+            }
+            if (!answer.isEmpty()) {
+                output.println("Please enter a number from " + minimum + " to " + maximum + ".");
+            }
+        }
+    }
+
+    private void restoreHealth(final int amount) {
+        player.setHealth(Math.min(player.getMaxHealth(), player.getHealth() + amount));
+    }
+
+    private void showStatus() {
+        output.println("Health: " + player.getHealth() + "/" + player.getMaxHealth()
+                + " | Fellowship: " + player.getCompanions().size() + " | Progress: " + progress
+                + "/" + finalChapter);
+    }
+
+    private void setSetting(final Setting newSetting) {
+        setting = newSetting;
+        output.println("You are now in: " + setting);
+    }
+
+    private void reasonForGameEnd() {
+        if (player.getHealth() <= 0) {
+            output.println("You fell in battle. Your fellowship carries your story onward.");
+        } else {
+            output.println("You turn back and live to fight another day.");
+        }
+    }
+
+    public void endGame() {
+        progress = 0;
+        player = null;
+        setSetting(Setting.RIVENDELL);
+        output.println("GAME OVER");
     }
 }
+

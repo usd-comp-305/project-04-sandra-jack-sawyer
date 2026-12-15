@@ -1,6 +1,10 @@
 package edu.sandiego.comp305;
 
 public abstract class EventFactory {
-    public EventFactory() {
+    public abstract Event createEvent();
+
+    public Event generateEvent() {
+        Event event = createEvent();
+        return event;
     }
 }
