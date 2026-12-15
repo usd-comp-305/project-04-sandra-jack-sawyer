@@ -13,6 +13,9 @@ public final class EventManager {
     public EventManager() {
         this(Arrays.asList(
                 new BattleFactory(),
+                new BattleFactory(),
+                new BattleFactory(),
+                new BattleFactory(),
                 new EncounterFactory(),
                 new ItemEncounterFactory()
         ), new Random());

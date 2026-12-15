@@ -69,6 +69,18 @@ class PlayableCharacterTest {
     }
 
     @Test
+    void equipIfBetterReplacesAWeakerWeaponOnly() {
+        final Weapon sword = new Weapon("Sword", 5);
+        final PlayableCharacter hero = new PlayableCharacter("Aragorn", 30, 5, sword, null);
+        assertFalse(hero.equipIfBetter(new Weapon("Dagger", 2)));
+        assertSame(sword, hero.getEquippedWeapon());
+        final Weapon scimitar = new Weapon("Scimitar", 6);
+        assertTrue(hero.equipIfBetter(scimitar));
+        assertSame(scimitar, hero.getEquippedWeapon());
+        assertFalse(hero.equipIfBetter(new Consumable("Lembas", 5, 1)));
+    }
+
+    @Test
     void playerActionIsAttack() {
         final PlayableCharacter hero = new PlayableCharacter("Frodo", 20, 2, null, null);
         final Action attack = new Action("Attack");

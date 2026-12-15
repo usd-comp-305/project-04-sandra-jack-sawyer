@@ -44,6 +44,9 @@ class GameTest {
         game.startGame();
         final String text = sink.toString(StandardCharsets.UTF_8);
         assertTrue(text.contains("Welcome, Aragorn"));
+        assertTrue(text.contains("The Fellowship of the Ring is formed."));
+        assertTrue(text.contains("Gandalf"));
+        assertTrue(text.contains("Frodo"));
         assertTrue(text.contains("You win!"));
         assertTrue(text.contains("GAME OVER"));
         assertEquals(0, game.getProgress());

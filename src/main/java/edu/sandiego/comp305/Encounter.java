@@ -7,7 +7,7 @@ public final class Encounter extends Event {
     private static final int RECOVERY = 5;
 
     public Encounter() {
-        super("Encounter", "You encountered someone! Are they a friend or foe?");
+        super("Encounter", "Friends of the Fellowship meet you on the road.");
     }
 
     @Override
@@ -22,6 +22,10 @@ public final class Encounter extends Event {
             restored = RECOVERY;
         }
         player.setHealth(player.getHealth() + restored);
-        output.println("You recover " + restored + " health.");
+        if (restored == 0) {
+            output.println("You are already at full health.");
+        } else {
+            output.println("You recover " + restored + " health.");
+        }
     }
 }

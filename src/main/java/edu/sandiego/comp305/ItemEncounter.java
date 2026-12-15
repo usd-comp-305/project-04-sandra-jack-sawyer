@@ -6,7 +6,7 @@ import java.util.Scanner;
 
 public final class ItemEncounter extends Event {
     public ItemEncounter() {
-        super("Item Encounter", "You found an item! Will you take it or leave it?");
+        super("Item Encounter", "You found a weapon.");
     }
 
     @Override
@@ -15,7 +15,10 @@ public final class ItemEncounter extends Event {
         output.println(getDescription());
         final LootGenerator generator = new LootGenerator(new Random(0));
         final Item found = generator.generateDrop(WeaponTemplate.values());
-        player.addItem(found);
-        output.println("You take the " + found.getName() + ".");
+        if (player.equipIfBetter(found)) {
+            output.println("You equip the " + found.getName() + ".");
+        } else {
+            output.println("You leave the " + found.getName() + ".");
+        }
     }
 }

@@ -74,8 +74,7 @@ public final class Game {
             return;
         }
         output.println("\nWelcome, " + player.getName() + ". Your quest begins in Rivendell.");
-        addCompanion(CharacterType.ELF, "Legolas");
-        addCompanion(CharacterType.DWARF, "Gimli");
+        formFellowship();
         showStatus();
         travelChapters();
     }
@@ -131,31 +130,16 @@ public final class Game {
         output.println("3. Rest and gather your strength");
         final int choice = askForChoice("What do you do? ", 1, 3);
         if (choice == 1) {
-            final int healthBefore = player.getHealth();
-            player.takeDamage(8);
-            final int damage = healthBefore - player.getHealth();
-            output.println("An enemy ambush costs you " + damage + " health.");
-            if (chapter == 1) {
-                output.println("Gimli holds the passage while you escape.");
-            }
+            output.println("Enemies bar the path. The Fellowship must fight.");
+            Battle.forChapter(chapter, fellowship).execute(player, scanner, output);
         } else if (choice == 2) {
-            if (chapter == 0 && fellowship.size() < 3) {
-                addCompanion(CharacterType.HOBBIT, "Samwise");
-                output.println("Samwise joins you and shares provisions. You recover 5 health.");
-                restoreHealth(5);
-            } else {
-                output.println("Your fellowship finds a safe trail and avoids danger.");
-            }
+            output.println("The safer road leads you to friends.");
+            new Encounter().execute(player, scanner, output);
         } else {
             restoreHealth(6);
             output.println("You rest and recover 6 health.");
+            generateEvent(chapter);
         }
-        if (player.getHealth() <= 0) {
-            return false;
-        }
-        progress = chapter + 1;
-
-        generateEvent();
 
         if (player.getHealth() <= 0) {
             return false;
@@ -166,6 +150,27 @@ public final class Game {
         return true;
     }
 
+    private void formFellowship() {
+        output.println("The Fellowship of the Ring is formed.");
+        addMember(CharacterType.WIZARD, "Gandalf");
+        addMember(CharacterType.MAN, "Aragorn");
+        addMember(CharacterType.MAN, "Boromir");
+        addMember(CharacterType.ELF, "Legolas");
+        addMember(CharacterType.DWARF, "Gimli");
+        addMember(CharacterType.HOBBIT, "Samwise");
+        addMember(CharacterType.HOBBIT, "Merry");
+        addMember(CharacterType.HOBBIT, "Pippin");
+        output.println("Nine walk together, counting you.");
+    }
+
+    private void addMember(final CharacterType type, final String name) {
+        if (player.getName().equals(name)) {
+            addCompanion(CharacterType.HOBBIT, "Frodo");
+            return;
+        }
+        addCompanion(type, name);
+    }
+
     private void addCompanion(final CharacterType type, final String name) {
         for (final NPC companion : fellowship) {
             if (companion.getName().equals(name)) {
@@ -173,11 +178,17 @@ public final class Game {
             }
         }
         fellowship.add(type.createNpc(name));
+        output.println(name + " takes a place in the Fellowship.");
     }
 
-    private void generateEvent() {
+    private void generateEvent(final int chapter) {
         final EventFactory factory = eventManager.getRandomFactory();
-        final Event event = factory.createEvent();
+        final Event event;
+        if (factory instanceof BattleFactory) {
+            event = Battle.forChapter(chapter, fellowship);
+        } else {
+            event = factory.createEvent();
+        }
         event.execute(player, scanner, output);
     }
 
@@ -208,7 +219,7 @@ public final class Game {
 
     private void showStatus() {
         output.println("Health: " + player.getHealth() + "/" + player.getMaxHealth()
-                + " | Fellowship: " + fellowship.size() + " | Progress: " + progress
+                + " | Fellowship: " + (fellowship.size() + 1) + " | Progress: " + progress
                 + "/" + FINAL_CHAPTER);
     }
 
