@@ -11,7 +11,7 @@ public final class Battle extends Event {
     @Override
     public void execute() {
         // Handle combat turns
-
+        System.out.println("Battle has started!");
         // Calculate damage
         // Check player and enemy health
         // Determine winner

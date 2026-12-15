@@ -6,8 +6,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
-import org.w3c.dom.events.Event;
-
 public final class Game {
     private static final int finalChapter = 4;
     private final Scanner scanner;
@@ -34,7 +32,7 @@ public final class Game {
                 CharacterType.DWARF, CharacterType.HOBBIT, CharacterType.WIZARD);
     }
 
-    private final EventManager eventManager;
+    private final EventManager eventManager = new EventManager();
 
 
     public static void main(final String[] args) {
@@ -94,11 +92,10 @@ public final class Game {
     }
 
     private void travelChapters() {
-        String[] places = {"The Old Forest", "The Mines of Moria", "The Plains of Rohan",
-                "The Black Gate"};
-        for (int index = 0; index < places.length && player.getHealth() > 0; index++) {
+        Setting[] settings = Setting.values();
+        for (int index = 0; index < settings.length && player.getHealth() > 0; index++) {
             progress = index;
-            output.println("\nChapter " + (index + 1) + ": " + places[index]);
+            output.println("\nChapter " + (index + 1) + ": " + settings[index]);
             if (!playChapter(index)) {
                 break;
             }
@@ -166,9 +163,12 @@ public final class Game {
     private void generateEvent() {
         EventFactory factory = eventManager.getRandomFactory();
 
-        Event event = new factory.createEvent();
+        Event event = factory.generateEvent();
 
-        event.execute(player, scanner, output);
+        output.println("\n" + event.getName());
+        output.println(event.getDescription());
+
+        event.execute(player);
     }
 
     private int askForChoice(final String prompt, final int minimum, final int maximum) {
