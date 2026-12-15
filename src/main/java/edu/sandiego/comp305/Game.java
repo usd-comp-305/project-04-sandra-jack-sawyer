@@ -229,6 +229,8 @@ public final class Game {
         output.println("Health: " + player.getHealth() + "/" + player.getMaxHealth()
                 + " | Fellowship: " + (fellowship.size() + 1) + " | Progress: " + progress
                 + "/" + FINAL_CHAPTER);
+        output.println("Equipped weapon: " + player.getEquippedWeapon());
+        output.println("Equipped armor: " + player.getEquippedArmor());
     }
 
     private void setSetting(final Setting newSetting) {
