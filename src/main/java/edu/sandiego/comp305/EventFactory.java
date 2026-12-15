@@ -4,7 +4,7 @@ public abstract class EventFactory {
     public abstract Event createEvent();
 
     public Event generateEvent() {
-        Event event = createEvent();
+        final Event event = createEvent();
         return event;
     }
 }

@@ -1,30 +1,43 @@
 package edu.sandiego.comp305;
 
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
-import org.w3c.dom.events.Event;
-
 public final class Game {
-    private static final int finalChapter = 4;
+    private static final int FINAL_CHAPTER = 4;
+
     private final Scanner scanner;
+
     private final PrintStream output;
+
     private final List<CharacterType> characterOptions;
-    private int progress;
-    private PlayableCharacter player;
+
     private final List<NPC> fellowship;
+
+    private final EventManager eventManager;
+
+    private int progress;
+
+    private PlayableCharacter player;
+
     private Setting setting;
 
     public Game() {
-        this(new Scanner(System.in), System.out);
+        this(new Scanner(System.in, StandardCharsets.UTF_8), System.out);
     }
 
     public Game(final Scanner input, final PrintStream gameOutput) {
+        this(input, gameOutput, new EventManager());
+    }
+
+    public Game(final Scanner input, final PrintStream gameOutput, final EventManager manager) {
         scanner = input;
         output = gameOutput;
+        eventManager = manager;
         progress = 0;
         player = null;
         setting = Setting.RIVENDELL;
@@ -33,8 +46,6 @@ public final class Game {
         characterOptions = Arrays.asList(CharacterType.MAN, CharacterType.ELF,
                 CharacterType.DWARF, CharacterType.HOBBIT, CharacterType.WIZARD);
     }
-
-    private final EventManager eventManager;
 
 
     public static void main(final String[] args) {
@@ -46,7 +57,7 @@ public final class Game {
             throw new IllegalArgumentException("A player character is required.");
         }
         player = character;
-        return player;
+        return character;
     }
 
     public List<NPC> getFellowship() {
@@ -72,19 +83,19 @@ public final class Game {
     private void createPlayer() {
         output.println("\nChoose your hero:");
         for (int index = 0; index < characterOptions.size(); index++) {
-            CharacterType type = characterOptions.get(index);
+            final CharacterType type = characterOptions.get(index);
             output.println((index + 1) + ". " + type + " (" + type.getMaxHealth()
                     + " health, " + type.getBaseDamage() + " base damage)");
         }
-        int choice = askForChoice("Enter a number: ", 1, characterOptions.size());
+        final int choice = askForChoice("Enter a number: ", 1, characterOptions.size());
         output.print("What is your hero's name? ");
-        String name = readName();
+        final String name = readName();
         player = characterOptions.get(choice - 1).createPlayable(name);
     }
 
     private String readName() {
         while (scanner.hasNextLine()) {
-            String name = scanner.nextLine().trim();
+            final String name = scanner.nextLine().trim();
             if (!name.isEmpty()) {
                 return name;
             }
@@ -94,8 +105,8 @@ public final class Game {
     }
 
     private void travelChapters() {
-        String[] places = {"The Old Forest", "The Mines of Moria", "The Plains of Rohan",
-                "The Black Gate"};
+        final String[] places = {"The Old Forest", "The Mines of Moria", "The Plains of Rohan",
+            "The Black Gate"};
         for (int index = 0; index < places.length && player.getHealth() > 0; index++) {
             progress = index;
             output.println("\nChapter " + (index + 1) + ": " + places[index]);
@@ -104,7 +115,7 @@ public final class Game {
             }
             showStatus();
         }
-        if (player.getHealth() > 0 && progress == finalChapter) {
+        if (player.getHealth() > 0 && progress == FINAL_CHAPTER) {
             output.println("\nAgainst impossible odds, you destroy the Ring and end the Shadow.");
             output.println("Your name will be remembered across Middle-earth. You win!");
         } else {
@@ -118,10 +129,11 @@ public final class Game {
         output.println("1. Take the dangerous direct path");
         output.println("2. Search for help and a safer route");
         output.println("3. Rest and gather your strength");
-        int choice = askForChoice("What do you do? ", 1, 3);
+        final int choice = askForChoice("What do you do? ", 1, 3);
         if (choice == 1) {
-            int damage = Math.max(2, 8 - player.getEquippedArmor().getDefense());
-            player.modifyHealth(-damage);
+            final int healthBefore = player.getHealth();
+            player.takeDamage(8);
+            final int damage = healthBefore - player.getHealth();
             output.println("An enemy ambush costs you " + damage + " health.");
             if (chapter == 1) {
                 output.println("Gimli holds the passage while you escape.");
@@ -155,7 +167,7 @@ public final class Game {
     }
 
     private void addCompanion(final CharacterType type, final String name) {
-        for (NPC companion : fellowship) {
+        for (final NPC companion : fellowship) {
             if (companion.getName().equals(name)) {
                 return;
             }
@@ -164,10 +176,8 @@ public final class Game {
     }
 
     private void generateEvent() {
-        EventFactory factory = eventManager.getRandomFactory();
-
-        Event event = new factory.createEvent();
-
+        final EventFactory factory = eventManager.getRandomFactory();
+        final Event event = factory.createEvent();
         event.execute(player, scanner, output);
     }
 
@@ -177,9 +187,9 @@ public final class Game {
             if (!scanner.hasNextLine()) {
                 return minimum;
             }
-            String answer = scanner.nextLine().trim();
+            final String answer = scanner.nextLine().trim();
             try {
-                int choice = Integer.parseInt(answer);
+                final int choice = Integer.parseInt(answer);
                 if (choice >= minimum && choice <= maximum) {
                     return choice;
                 }
@@ -199,7 +209,7 @@ public final class Game {
     private void showStatus() {
         output.println("Health: " + player.getHealth() + "/" + player.getMaxHealth()
                 + " | Fellowship: " + fellowship.size() + " | Progress: " + progress
-                + "/" + finalChapter);
+                + "/" + FINAL_CHAPTER);
     }
 
     private void setSetting(final Setting newSetting) {

@@ -2,24 +2,37 @@ package edu.sandiego.comp305;
 
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Scanner;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.mock;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Tests the event type and basic construction of a battle. */
-public class BattleTest {
+class BattleTest {
+
     @Test
-    public void constructorStoresBattleType() {
-        Character player = mock(Character.class);
-
-        Battle battle = new Battle(EventTemplate.BATTLE, player);
-
-        assertEquals(EventTemplate.BATTLE, battle.getEventName());
+    void battleKeepsItsName() {
+        final Battle battle = new Battle(CharacterType.ORC.createNpc("Gorbag"));
+        assertEquals("Battle", battle.getName());
+        assertTrue(battle.getDescription().contains("battle"));
     }
 
     @Test
-    public void runEventCanBeCalled() {
-        Battle battle = new Battle(EventTemplate.BATTLE, mock(Character.class));
-
-        battle.executeEvent();
+    void executeFightsUntilTheFoeFallsAndAwardsLoot() {
+        final Weapon loot = new Weapon("Scimitar", 6);
+        final NPC orc = new NPC("Gorbag", 10, 6, loot, new Armor("Hide", 1),
+                NPC.Allegiance.ENEMY, loot);
+        final PlayableCharacter hero = CharacterType.MAN.createPlayable("Aragorn");
+        final Battle battle = new Battle(orc);
+        final ByteArrayOutputStream sink = new ByteArrayOutputStream();
+        battle.execute(hero, new Scanner(""),
+                new PrintStream(sink, true, StandardCharsets.UTF_8));
+        assertFalse(orc.isAlive());
+        assertTrue(hero.isAlive());
+        assertTrue(hero.hasItem("Scimitar"));
+        assertTrue(sink.toString(StandardCharsets.UTF_8).contains("Gorbag is defeated."));
     }
 }

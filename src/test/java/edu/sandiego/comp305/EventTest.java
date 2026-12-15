@@ -2,28 +2,29 @@ package edu.sandiego.comp305;
 
 import org.junit.jupiter.api.Test;
 
+import java.io.PrintStream;
+import java.util.Scanner;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 
-public class EventTest {
-    @Test
-    public void storesAndReturnsItsEventType() {
-        Event event = new TestEvent(EventTemplate.FIND_ITEM);
-
-        assertEquals(EventTemplate.FIND_ITEM, event.getEventName());
-    }
+class EventTest {
 
     @Test
-    public void settingHasAUsableLocationName() {
-        Event event = new TestEvent(EventTemplate.ENCOUNTER);
-
-        assertFalse(event.setSetting().isBlank(),
-                "An event should provide the location where it takes place.");
+    void storesAndReturnsItsNameAndDescription() {
+        final Event event = new TestEvent();
+        assertEquals("Test", event.getName());
+        assertEquals("A test event.", event.getDescription());
     }
 
     private static final class TestEvent extends Event {
-        TestEvent(final EventTemplate eventTemplate) {
-            super(eventTemplate);
+        TestEvent() {
+            super("Test", "A test event.");
+        }
+
+        @Override
+        public void execute(final PlayableCharacter player, final Scanner scanner,
+                            final PrintStream output) {
+            output.println(getName());
         }
     }
 }
