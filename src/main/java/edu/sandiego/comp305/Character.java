@@ -33,6 +33,16 @@ public abstract class Character {
         health += changeInHealth;
     }
 
+    public void attack(final Character target) {
+        final int rawDamage;
+        if (equippedWeapon == null) {
+            rawDamage = baseDamage;
+        } else {
+            rawDamage = baseDamage + equippedWeapon.getDamage();
+        }
+        target.takeDamage(rawDamage);
+    }
+
     public void takeDamage(final int rawDamage) {
         final int damageTaken;
         if (equippedArmor == null) {
