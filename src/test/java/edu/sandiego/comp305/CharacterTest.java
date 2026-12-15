@@ -44,4 +44,41 @@ class CharacterTest {
         assertEquals(0, fighter.getHealth());
         assertFalse(fighter.isAlive());
     }
+
+    @Test
+    void attackDealsBaseDamagePlusWeaponDamage() {
+        final Weapon sword = new Weapon("Sword", 5);
+        final PlayableCharacter attacker = new PlayableCharacter("Aragorn", 30, 5, sword, null);
+        final PlayableCharacter target = new PlayableCharacter("Orc", 40, 2, null, null);
+        attacker.attack(target);
+        assertEquals(30, target.getHealth());
+    }
+
+    @Test
+    void attackWithoutWeaponDealsBaseDamage() {
+        final PlayableCharacter attacker = new PlayableCharacter("Aragorn", 30, 5, null, null);
+        final PlayableCharacter target = new PlayableCharacter("Orc", 40, 2, null, null);
+        attacker.attack(target);
+        assertEquals(35, target.getHealth());
+    }
+
+    @Test
+    void attackDamageIsReducedByTargetArmor() {
+        final Weapon sword = new Weapon("Sword", 5);
+        final Armor mail = new Armor("Mail", 4);
+        final PlayableCharacter attacker = new PlayableCharacter("Aragorn", 30, 5, sword, null);
+        final PlayableCharacter target = new PlayableCharacter("Orc", 40, 2, null, mail);
+        attacker.attack(target);
+        assertEquals(34, target.getHealth());
+    }
+
+    @Test
+    void attackCanReduceTargetToZeroHealth() {
+        final Weapon sword = new Weapon("Sword", 20);
+        final PlayableCharacter attacker = new PlayableCharacter("Aragorn", 30, 5, sword, null);
+        final PlayableCharacter target = new PlayableCharacter("Orc", 10, 2, null, null);
+        attacker.attack(target);
+        assertEquals(0, target.getHealth());
+        assertFalse(target.isAlive());
+    }
 }
