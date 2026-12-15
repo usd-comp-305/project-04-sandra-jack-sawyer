@@ -1,0 +1,17 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+abstract class Event
+class Game
+enum EventType
+class Battle
+class Interaction
+class FindItem
+
+EventType o--* Event
+Event <|-- Battle
+Event <|-- Interaction
+Event <|-- FindItem
+
+Event <--> Game
+@enduml

@@ -34,7 +34,7 @@ public final class Game {
                 CharacterType.DWARF, CharacterType.HOBBIT, CharacterType.WIZARD);
     }
 
-    private final EventFactoryManager eventManager;
+    private final EventManager eventManager;
 
 
     public static void main(final String[] args) {
@@ -112,5 +112,122 @@ public final class Game {
             reasonForGameEnd();
         }
         endGame();
+    }
+
+    private boolean playChapter(final int chapter) {
+        output.println("1. Take the dangerous direct path");
+        output.println("2. Search for help and a safer route");
+        output.println("3. Rest and gather your strength");
+        int choice = askForChoice("What do you do? ", 1, 3);
+        if (choice == 1) {
+            int damage = Math.max(2, 8 - player.getEquippedArmor().getDefense());
+            player.modifyHealth(-damage);
+            output.println("An enemy ambush costs you " + damage + " health.");
+            if (chapter == 1) {
+                output.println("Gimli holds the passage while you escape.");
+            }
+        } else if (choice == 2) {
+            if (chapter == 0 && fellowship.size() < 3) {
+                addCompanion(CharacterType.HOBBIT, "Samwise");
+                output.println("Samwise joins you and shares provisions. You recover 5 health.");
+                restoreHealth(5);
+            } else {
+                output.println("Your fellowship finds a safe trail and avoids danger.");
+            }
+        } else {
+            restoreHealth(6);
+            output.println("You rest and recover 6 health.");
+        }
+        if (player.getHealth() <= 0) {
+            return false;
+        }
+        progress = chapter + 1;
+
+        generateEvent();
+
+        if (player.getHealth() <= 0) {
+            return false;
+        }
+
+        progress = chapter + 1;
+
+        return true;
+    }
+
+    private void addCompanion(final CharacterType type, final String name) {
+        for (NPC companion : fellowship) {
+            if (companion.getName().equals(name)) {
+                return;
+            }
+        }
+        fellowship.add(type.createNpc(name));
+    }
+
+    private void generateEvent() {
+        EventFactory factory = eventManager.getRandomFactory();
+
+        Event event = new factory.createEvent();
+
+        event.execute(player, scanner, output);
+    }
+
+    private int askForChoice(final String prompt, final int minimum, final int maximum) {
+        while (true) {
+            output.print(prompt);
+            if (!scanner.hasNextLine()) {
+                return minimum;
+            }
+            String answer = scanner.nextLine().trim();
+            try {
+                int choice = Integer.parseInt(answer);
+                if (choice >= minimum && choice <= maximum) {
+                    return choice;
+                }
+            } catch (NumberFormatException exception) {
+                output.println("Please enter a number from " + minimum + " to " + maximum + ".");
+            }
+            if (!answer.isEmpty()) {
+                output.println("Please enter a number from " + minimum + " to " + maximum + ".");
+            }
+        }
+    }
+
+    private void restoreHealth(final int amount) {
+        player.setHealth(Math.min(player.getMaxHealth(), player.getHealth() + amount));
+    }
+
+    private void showStatus() {
+        output.println("Health: " + player.getHealth() + "/" + player.getMaxHealth()
+                + " | Fellowship: " + fellowship.size() + " | Progress: " + progress
+                + "/" + finalChapter);
+    }
+
+    private void setSetting(final Setting newSetting) {
+        setting = newSetting;
+        output.println("You are now in: " + setting);
+    }
+
+    private void reasonForGameEnd() {
+        if (player.getHealth() <= 0) {
+            output.println("You fell in battle. Your fellowship carries your story onward.");
+        } else {
+            output.println("You turn back and live to fight another day.");
+        }
+    }
+
+    public void endGame() {
+        progress = 0;
+        player = null;
+        fellowship.clear();
+        setSetting(Setting.RIVENDELL);
+        output.println("GAME OVER");
+    }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public Setting getSetting() {
+        return setting;
     }
 }
