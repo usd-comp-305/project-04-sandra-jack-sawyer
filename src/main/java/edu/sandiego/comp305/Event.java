@@ -1,18 +1,26 @@
 package edu.sandiego.comp305;
 
+import java.io.PrintStream;
+import java.util.Scanner;
+
 public abstract class Event {
-    private final EventType eventName;
+    private final String name;
 
-    public Event(final EventType eventName) {
-        this.eventName = eventName;
+    private final String description;
+
+    public Event(final String name, final String description) {
+        this.name = name;
+        this.description = description;
     }
 
-    public final EventType getEventName() {
-        return eventName;
+    public final String getName() {
+        return name;
     }
 
-    public final void runEvent() {
-        return;
+    public final String getDescription() {
+        return description;
     }
 
+    public abstract void execute(final PlayableCharacter player, final Scanner scanner,
+                                 final PrintStream output);
 }

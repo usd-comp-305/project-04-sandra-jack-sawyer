@@ -33,6 +33,19 @@ public class PlayableCharacter extends Character {
         inventory.get(index).use(this);
     }
 
+    public boolean equipIfBetter(final Item drop) {
+        if (!(drop instanceof Weapon)) {
+            return false;
+        }
+        final Weapon found = (Weapon) drop;
+        final Weapon current = getEquippedWeapon();
+        if (current != null && found.getDamage() <= current.getDamage()) {
+            return false;
+        }
+        found.use(this);
+        return true;
+    }
+
     public void addCompanion(final NPC ally) {
         companions.add(ally);
     }
