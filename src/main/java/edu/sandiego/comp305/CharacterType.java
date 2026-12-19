@@ -41,11 +41,11 @@ public enum CharacterType {
     }
 
     public Weapon createStartingWeapon() {
-        return new Weapon(weaponName, weaponDamage);
+        return new Weapon(weaponName, "", ItemRarity.COMMON, weaponDamage);
     }
 
     public Armor createStartingArmor() {
-        return new Armor(armorName, armorDefense);
+        return new Armor(armorName, "", ItemRarity.COMMON, armorDefense);
     }
 
     public PlayableCharacter createPlayable(final String name) {

@@ -5,8 +5,8 @@ package edu.sandiego.comp305;
 public class Armor extends Item {
     private final int defense;
 
-    public Armor(final String name, final int defense) {
-        super(name);
+    public Armor(final String name, final String description, final ItemRarity rarity, final int defense) {
+        super(name, description, rarity);
         this.defense = defense;
     }
 
@@ -25,5 +25,11 @@ public class Armor extends Item {
     @Override
     public void use(final PlayableCharacter character) {
         character.setEquippedArmor(this);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("[%s] %s (Armor) - Defense: %d",
+                getRarity(), getName(), getDefense());
     }
 }

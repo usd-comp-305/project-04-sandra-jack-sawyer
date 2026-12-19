@@ -1,5 +1,6 @@
 package edu.sandiego.comp305;
 
+import java.util.List;
 import java.util.random.RandomGenerator;
 
 public class LootGenerator {
@@ -25,7 +26,7 @@ public class LootGenerator {
         return totalChance;
     }
 
-    private Lootable getCorrespondingTemplate(final int roll, final Lootable[] lootPool) {
+    private Lootable getCorrespondingTemplate(final int roll, Lootable[] lootPool) {
         int cumulativeChance = 0;
         for (Lootable template : lootPool) {
             cumulativeChance += template.getRarity().getChance();

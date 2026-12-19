@@ -3,8 +3,8 @@ package edu.sandiego.comp305;
 public class Weapon extends Item {
     private final int damage;
 
-    public Weapon(final String name, final int damage) {
-        super(name);
+    public Weapon(final String name, final String description, final ItemRarity rarity, final int damage) {
+        super(name, description, rarity);
         this.damage = damage;
     }
 
@@ -15,5 +15,11 @@ public class Weapon extends Item {
     @Override
     public void use(final PlayableCharacter character) {
         character.setEquippedWeapon(this);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("[%s] %s (Weapon) - Damage: %d",
+                getRarity(), getName(), getDamage());
     }
 }

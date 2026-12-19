@@ -99,19 +99,19 @@ enum ItemRarity {
     chance: int
 }
 
-enum WeaponTemplate {
+enum WeaponTemplate implements Lootable {
     name: str
     damage: int
     rarity: ItemRarity
 }
 
-enum ArmorTemplate {
+enum ArmorTemplate implements Lootable {
     name: str
     defense: int
     rarity: int
 }
 
-enum ConsumableTemplate {
+enum ConsumableTemplate implements Lootable {
     name: str
     uses: int
     healthRestore: int
@@ -137,17 +137,16 @@ Character --> Action
 
 EventFactory --> Event
 
-Lootable --> ItemRarity
-Lootable --> Item
+
 
 WeaponTemplate ..> Weapon
 ArmorTemplate ..> Armor
 ConsumableTemplate ..> Consumable
 
 LootGenerator ..> Item
-LootGenerator ..> WeaponTemplate
-LootGenerator ..> ArmorTemplate
-LootGenerator ..> ConsumableTemplate
+LootGenerator ..> Lootable
+
+Lootable ..> ItemRarity
 
 
 @enduml

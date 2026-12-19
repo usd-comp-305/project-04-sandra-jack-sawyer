@@ -5,8 +5,8 @@ public class Consumable extends Item {
 
     private int usesRemaining;
 
-    public Consumable(final String name, final int healthRestore, final int usesRemaining) {
-        super(name);
+    public Consumable(final String name, final String description, final ItemRarity rarity, final int healthRestore, final int usesRemaining) {
+        super(name, description, rarity);
         this.healthRestore = healthRestore;
         this.usesRemaining = usesRemaining;
     }
@@ -31,5 +31,11 @@ public class Consumable extends Item {
         if (isDepleted()) {
             character.removeItem(this);
         }
+    }
+
+    @Override
+    public String toString() {
+        return String.format("[%s] %s (Consumable) - Restores: +%d HP, Uses: %d",
+                getRarity(), getName(), healthRestore, usesRemaining);
     }
 }
